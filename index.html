@@ -1,0 +1,429 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Vaishnavi | Portfolio</title>
+
+<link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;400;600;700&display=swap" rel="stylesheet">
+<link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/gsap.min.js"></script>
+<script src="https://cdnjs.cloudflare.com/ajax/libs/gsap/3.12.2/ScrollTrigger.min.js"></script>
+
+<style>
+:root{
+ --bg:#0b0b0b;
+ --card:#151515;
+ --text:#fff;
+ --muted:#bdbdbd;
+ --accent:#c9a35d;
+}
+*{margin:0;padding:0;box-sizing:border-box;font-family:Poppins}
+body{background:var(--bg);color:var(--text);overflow-x:hidden}
+
+/* ===== NAV ===== */
+nav{
+ position:fixed;
+ top:0;
+ width:100%;
+ padding:18px 10%;
+ display:flex;
+ justify-content:space-between;
+ align-items:center;
+ background:rgba(0,0,0,.6);
+ backdrop-filter:blur(10px);
+ z-index:100;
+}
+nav h2{color:var(--accent)}
+.menu{
+ display:flex;
+ gap:20px;
+}
+.menu a{
+ color:var(--text);
+ text-decoration:none;
+ font-size:14px;
+ position:relative;
+}
+.menu a::after{
+ content:"";
+ position:absolute;
+ width:0;
+ height:2px;
+ background:var(--accent);
+ left:0;
+ bottom:-5px;
+ transition:.3s;
+}
+.menu a:hover::after{width:100%}
+
+/* ===== COMMON ===== */
+section{
+ padding:70px 10%;
+}
+h2{
+ font-size:34px;
+ margin-bottom:25px;
+ position:relative;
+}
+h2::after{
+ content:"";
+ width:55px;
+ height:3px;
+ background:var(--accent);
+ position:absolute;
+ left:0;
+ bottom:-8px;
+}
+p{color:var(--muted);line-height:1.7}
+
+/* ===== HERO ===== */
+.hero{
+ min-height:85vh;
+ display:flex;
+ align-items:center;
+ justify-content:space-between;
+ gap:40px;
+ padding-top:120px;
+}
+.hero h1{font-size:50px}
+.hero span{color:var(--accent)}
+.hero-img img{
+ width:260px;
+ height:260px;
+ border-radius:50%;
+ border:4px solid var(--accent);
+}
+.btn{
+ display:inline-block;
+ margin-top:20px;
+ padding:12px 34px;
+ background:var(--accent);
+ color:#000;
+ border-radius:30px;
+ font-weight:600;
+ text-decoration:none;
+}
+
+/* ===== ABOUT ===== */
+.about-box{
+ background:var(--card);
+ padding:30px;
+ border-radius:20px;
+}
+
+/* ===== SKILLS ===== */
+.skills{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(220px,1fr));
+ gap:25px;
+}
+.skill{
+ background:var(--card);
+ padding:18px;
+ border-radius:15px;
+}
+.bar{
+ height:8px;
+ background:#333;
+ border-radius:10px;
+ overflow:hidden;
+}
+.bar span{
+ display:block;
+ height:100%;
+ width:0;
+ background:var(--accent);
+ border-radius:10px;
+}
+
+/* ===== PROJECTS ===== */
+.projects{
+ display:grid;
+ grid-template-columns:repeat(auto-fit,minmax(280px,1fr));
+ gap:30px;
+}
+.project{
+ background:var(--card);
+ padding:20px;
+ border-radius:20px;
+ transition:transform 0.4s, box-shadow 0.4s;
+}
+.project:hover{
+ transform:translateY(-10px);
+ box-shadow:0 15px 30px rgba(201,163,93,0.3);
+}
+.project img{
+ width:100%;
+ height:180px;
+ border-radius:15px;
+ object-fit:cover;
+ margin-bottom:15px;
+}
+.project h3{color:var(--accent);margin-bottom:8px}
+
+/* ===== EXPERIENCE ===== */
+.timeline{
+ border-left:2px solid var(--accent);
+ padding-left:30px;
+}
+.exp{
+ margin-bottom:30px;
+ transition:transform 0.3s;
+}
+.exp h3{color:var(--accent)}
+.exp span{color:var(--muted);font-size:14px}
+.exp:hover{
+ cursor:pointer;
+ transform:translateX(5px);
+}
+
+/* ===== CONTACT ===== */
+.contact{
+ display:flex;
+ justify-content:center;
+}
+form{
+ width:100%;
+ max-width:450px;
+}
+input,textarea,button{
+ width:100%;
+ padding:14px;
+ margin-bottom:15px;
+ border:none;
+ border-radius:10px;
+ background:var(--card);
+ color:#fff;
+}
+button{
+ background:var(--accent);
+ font-weight:600;
+ cursor:pointer;
+}
+
+/* ===== SOCIAL ===== */
+.social{
+ margin-top:20px;
+ text-align:center;
+}
+.social a{
+ color:var(--accent);
+ font-size:22px;
+ margin:0 12px;
+ transition:.3s;
+}
+.social a:hover{
+ color:#fff;
+ transform:translateY(-5px);
+}
+
+/* ===== FOOTER ===== */
+footer{
+ text-align:center;
+ padding:20px;
+ color:var(--muted);
+ font-size:14px;
+ background:var(--bg);
+}
+
+/* ===== RESPONSIVE ===== */
+@media(max-width:900px){
+ .hero{flex-direction:column;text-align:center}
+ h2::after{left:50%;transform:translateX(-50%)}
+}
+</style>
+</head>
+
+<body>
+
+<!-- NAV -->
+<nav>
+ <h2>V</h2>
+ <div class="menu">
+  <a href="#about">About</a>
+  <a href="#skills">Skills</a>
+  <a href="#projects">Projects</a>
+  <a href="#experience">Experience</a>
+  <a href="#contact">Contact</a>
+ </div>
+</nav>
+
+<!-- HERO -->
+<section class="hero">
+ <div>
+  <h1>Hi, I’m <span>Vaishnavi</span></h1>
+  <p>
+   Full Stack Developer passionate about building clean,
+   user-friendly and scalable web applications.
+  </p>
+  <a href="resume.pdf" download class="btn">Download Resume</a>
+ </div>
+ <div class="hero-img">
+  <img src="profile.png">
+ </div>
+</section>
+
+<!-- ABOUT -->
+<section id="about">
+ <h2>About Me</h2>
+ <div class="about-box">
+  <p>
+   I am a motivated Full Stack Developer with hands-on experience in
+   frontend and backend technologies. I enjoy transforming ideas into
+   functional digital solutions and continuously improving my technical skills.
+  </p>
+ </div>
+</section>
+
+<!-- SKILLS -->
+<section id="skills">
+ <h2>Skills</h2>
+ <div class="skills">
+  <div class="skill"><h4>HTML & CSS</h4><div class="bar"><span data-width="95%"></span></div></div>
+  <div class="skill"><h4>JavaScript</h4><div class="bar"><span data-width="85%"></span></div></div>
+  <div class="skill"><h4>Bootstrap</h4><div class="bar"><span data-width="90%"></span></div></div>
+  <div class="skill"><h4>.NET</h4><div class="bar"><span data-width="80%"></span></div></div>
+  <div class="skill"><h4>Java</h4><div class="bar"><span data-width="95%"></span></div></div>
+  <div class="skill"><h4>Springboot</h4><div class="bar"><span data-width="85%"></span></div></div>
+  <div class="skill"><h4>React</h4><div class="bar"><span data-width="90%"></span></div></div>
+  <div class="skill"><h4>Python</h4><div class="bar"><span data-width="80%"></span></div></div>
+  <div class="skill"><h4>SQL</h4><div class="bar"><span data-width="85%"></span></div></div>
+ </div>
+</section>
+
+<!-- PROJECTS -->
+<section id="projects">
+ <h2>Projects</h2>
+ <div class="projects">
+  <div class="project">
+   <img src="animal.jpg">
+   <h3>Animal Recognition System</h3>
+   <p>System designed to identify animals from images with accuracy and structured data handling.</p>
+  </div>
+  <div class="project">
+   <img src="erp.jpg">
+   <h3>ERP Software Application</h3>
+   <p>Developed ERP modules to manage business operations efficiently with a user-friendly interface.</p>
+  </div>
+ </div>
+</section>
+
+<!-- EXPERIENCE -->
+<section id="experience">
+ <h2>Work Experience</h2>
+ <div class="timeline">
+  <div class="exp">
+   <h3>Greens Technology</h3>
+   <span>Full Stack Developer Intern | March – August</span>
+  </div>
+  <div class="exp">
+   <h3>TechQuest IT Services</h3>
+   <span>.NET Application Developer | August - December</span>
+  </div>
+ </div>
+</section>
+
+<!-- CONTACT -->
+<section id="contact">
+ <h2>Contact</h2>
+ <div class="contact">
+  <form id="contactForm">
+   <input id="name" placeholder="Your Name">
+   <input id="email" placeholder="Email">
+   <textarea id="message" rows="4" placeholder="Message"></textarea>
+   <button type="submit">Send Message</button>
+  </form>
+ </div>
+
+ <div class="social">
+  <a href="https://linkedin.com" target="_blank"><i class="fab fa-linkedin"></i></a>
+  <a href="https://github.com" target="_blank"><i class="fab fa-github"></i></a>
+ </div>
+
+ <!-- Message popup -->
+ <div id="msgPopup" style="
+     position:fixed;
+     top:20px;
+     right:20px;
+     background:var(--accent);
+     color:#000;
+     padding:15px 25px;
+     border-radius:10px;
+     font-weight:600;
+     opacity:0;
+     pointer-events:none;
+     z-index:200;
+     ">Message Sent!</div>
+</section>
+
+<!-- FOOTER -->
+<footer>
+ © Vaishnavi. All rights reserved.
+</footer>
+
+<script>
+/* SKILL BAR ANIMATION */
+gsap.utils.toArray(".bar span").forEach(bar=>{
+ gsap.to(bar,{
+  width:bar.dataset.width,
+  scrollTrigger:{
+   trigger:bar,
+   start:"top 85%"
+  },
+  duration:1.4
+ });
+});
+
+/* SECTION FADE */
+gsap.utils.toArray("section").forEach(sec=>{
+ gsap.from(sec,{
+  opacity:0,y:50,duration:1,
+  scrollTrigger:{
+   trigger:sec,
+   start:"top 85%"
+  }
+ });
+});
+
+/* PROJECTS FADE-IN */
+gsap.utils.toArray(".project").forEach(proj=>{
+ gsap.from(proj,{
+  opacity:0, y:30, duration:1,
+  scrollTrigger:{
+   trigger:proj,
+   start:"top 85%"
+  }
+ });
+});
+
+/* WORK EXPERIENCE FADE-IN */
+gsap.utils.toArray(".exp").forEach(exp=>{
+ gsap.from(exp,{
+  opacity:0, x:-30, duration:1,
+  scrollTrigger:{trigger:exp,start:"top 85%"}
+ });
+});
+
+/* CONTACT FORM ANIMATION */
+gsap.from("#contact form", {
+ opacity:0, y:30, duration:1,
+ scrollTrigger:{trigger:"#contact", start:"top 85%"}
+});
+gsap.from(".social a", {
+ opacity:0, y:20, stagger:0.2, duration:1,
+ scrollTrigger:{trigger:"#contact", start:"top 85%"}
+});
+
+/* CONTACT FORM SUBMIT MESSAGE */
+document.getElementById("contactForm").addEventListener("submit", function(e){
+ e.preventDefault();
+ let popup = document.getElementById("msgPopup");
+ gsap.to(popup, {opacity:1, y:0, duration:0.5, pointerEvents:'auto'});
+ setTimeout(()=> gsap.to(popup, {opacity:0, y:-20, duration:0.5, pointerEvents:'none'}), 2000);
+ this.reset();
+});
+</script>
+
+</body>
+</html>
